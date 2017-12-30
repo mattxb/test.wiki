@@ -1,4 +1,5 @@
 # Welcome to the test wiki!
+:toc: right
 
 Here I will be writing some stuff that i need to try and remember from time to time.
 
