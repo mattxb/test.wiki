@@ -1,0 +1,13 @@
+Create the tunnel:
+
+----
+ssh <user@host> -L 3307:127.0.0.1:3306 -N
+----
+
+_This maps 127.0.0.1:3306 (127.0.0.1 from the context of the logged in user; ie, the host's localhost) to 3307 on the machine your trying to connect from._
+
+Login to mysql
+
+----
+mysql -h 127.0.0.1 -P 3307 -u <user> -p
+----
