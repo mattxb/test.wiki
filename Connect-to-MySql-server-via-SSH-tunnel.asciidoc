@@ -1,12 +1,18 @@
-Create the tunnel:
+== Create the tunnel:
 
 ----
-ssh <user@host> -L 3307:127.0.0.1:3306 -N
+ssh <[user@]host> -L 3307:127.0.0.1:3306 -N [-f]
 ----
 
-_This maps 127.0.0.1:3306 (127.0.0.1 from the context of the logged in user; ie, the host's localhost) to 3307 on the machine your trying to connect from._
+_This maps 127.0.0.1:3306 (127.0.0.1 from the context of the remote side) to 3307 on your/local/client side._
 
-Login to mysql
+-L creates the tunnel
+
+-N is "do not execute a remote command; this is useful for just forwarding ports"
+
+-f puts ssh immediately into the background
+
+== Login to mysql
 
 ----
 mysql -h 127.0.0.1 -P 3307 -u <user> -p
